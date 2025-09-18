@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - NetStore Networking Equipment</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <style>
+     :root {
+      --primary-color: #00d9ff;
+      --secondary-color: #ff6b35;
+      --dark-bg: #0a0a0a;
+      --card-bg: rgba(255, 255, 255, 0.05);
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') 
+                  no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.7);
+      min-height: 100vh;
+      padding-bottom: 50px;
+    }
+
+   /* Navbar */
+    .navbar {
+      background: rgba(0, 0, 0, 0.9) !important;
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .navbar-brand {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--primary-color) !important;
+    }
+
+    /* Page Header */
+    .page-header {
+      padding: 120px 0 60px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(0, 123, 255, 0.1), rgba(0, 212, 255, 0.1));
+    }
+
+    .page-header h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    /* Filter Section */
+    .filter-section {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(5px);
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 25px;
+      margin: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #007bff;
+      border-color: #007bff;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Product Grid */
+    .products-container {
+      padding: 40px 0;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      height: 100%;
+      position: relative;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0, 123, 255, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 123, 255, 0.3);
+    }
+
+    .product-image {
+      height: 250px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      max-width: 80%;
+      max-height: 80%;
+      object-fit: contain;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff4444;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 25px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .product-badge.new {
+      background: #00ff88;
+    }
+
+    .product-badge.sale {
+      background: #ff6b35;
+    }
+
+    .product-body {
+      padding: 20px;
+    }
+
+    .product-category {
+      color: #00d4ff;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .product-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .product-specs {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 15px;
+    }
+
+    .product-specs li {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 5px;
+    }
+
+    .product-specs li i {
+      color: #00d4ff;
+      margin-right: 5px;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00ff88;
+    }
+
+    .original-price {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: line-through;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-add-cart {
+      flex: 1;
+      background: #007bff;
+      border: none;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-add-cart:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+
+    .btn-quick-view {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-quick-view:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Pagination */
+    .pagination-section {
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    .page-link {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      margin: 0 5px;
+      border-radius: 5px;
+    }
+
+    .page-link:hover {
+      background: #007bff;
+      border-color: #007bff;
+      color: white;
+    }
+
+    .page-item.active .page-link {
+      background: #007bff;
+      border-color: #007bff;
+    }
+
+   
+   /* Footer */
+    footer {
+      background: #000;
+      padding: 50px 0 20px;
+      margin-top: 80px;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--primary-color);
+      border-radius: 50%;
+      margin: 0 10px;
+      color: var(--primary-color);
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: var(--primary-color);
+      color: #000;
+      transform: translateY(-5px);
+    }
+
+
+    /* Responsive Design */
+    @media (max-width: 450px) {
+      .page-header h1 {
+        font-size: 2rem;
+      }
+
+      .filter-section {
+        padding: 15px;
+      }
+
+      .filter-btn {
+        font-size: 0.85rem;
+        padding: 6px 15px;
+        margin: 3px;
+      }
+
+      .product-image {
+        height: 200px;
+      }
+
+      .product-title {
+        font-size: 1.1rem;
+      }
+
+      .price {
+        font-size: 1.2rem;
+      }
+
+      .product-actions {
+        flex-direction: column;
+      }
+
+      .btn-quick-view {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+   
+    <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-network-wired me-2"></i>NetWave Pro
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+    <!-- Page Header -->
+    <section class="page-header" data-aos="fade-down">
+      <div class="container">
+        <h1>Our Products</h1>
+        <p class="lead">Professional networking equipment for every need</p>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-container">
+      <div class="container">
+        <!-- Filter Section -->
+        <div class="filter-section" data-aos="fade-up">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+              <button class="filter-btn" onclick="filterProducts('router')">Routers</button>
+              <button class="filter-btn" onclick="filterProducts('switch')">Switches</button>
+              <button class="filter-btn" onclick="filterProducts('access-point')">Access Points</button>
+              <button class="filter-btn" onclick="filterProducts('firewall')">Firewalls</button>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+              <select class="form-select" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white;">
+                <option>Sort by: Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest First</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="row g-4" id="productGrid">
+          <!-- Product 1 -->
+          <div class="col-lg-4 col-md-6 product-item router" data-aos="zoom-in" data-aos-delay="100">
+            <div class="product-card">
+              <div class="product-image">
+                <span class="product-badge sale">SALE</span>
+                <img src="images/wifi.avif" alt="AX6000 Router">
+              </div>
+              <div class="product-body">
+                <div class="product-category">WiFi 6 Router</div>
+                <h3 class="product-title">AX6000 Ultra Router</h3>
+                <ul class="product-specs">
+                  <li><i class="fas fa-check"></i> WiFi 6 (802.11ax)</li>
+                  <li><i class="fas fa-check"></i> 8 Gigabit Ports</li>
+                  <li><i class="fas fa-check"></i> 6000 Mbps Speed</li>
+                </ul>
+                <div class="product-price">
+                  <div>
+                    <span class="price">$249.99</span>
+                    <span class="original-price">$299.99</span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn-add-cart">
+                    <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                  </button>
+                  <button class="btn-quick-view">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="col-lg-4 col-md-6 product-item switch" data-aos="zoom-in" data-aos-delay="200">
+            <div class="product-card">
+              <div class="product-image">
+                <span class="product-badge new">NEW</span>
+                <img src="images/mega.jfif" alt="48-Port Switch">
+              </div>
+              <div class="product-body">
+                <div class="product-category">Managed Switch</div>
+                <h3 class="product-title">48-Port Gigabit Switch</h3>
+                <ul class="product-specs">
+                  <li><i class="fas fa-check"></i> 48 Gigabit Ports</li>
+                  <li><i class="fas fa-check"></i> Layer 3 Capable</li>
+                  <li><i class="fas fa-check"></i> PoE+ Support</li>
+                </ul>
+                <div class="product-price">
+                  <div>
+                    <span class="price">$599.99</span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn-add-cart">
+                    <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                  </button>
+                  <button class="btn-quick-view">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="col-lg-4 col-md-6 product-item access-point" data-aos="zoom-in" data-aos-delay="300">
+            <div class="product-card">
+              <div class="product-image">
+                <img src="images/tlink.jfif" alt="Access Point">
+              </div>
+              <div class="product-body">
+                <div class="product-category">Access Point</div>
+                <h3 class="product-title">Enterprise WiFi 6 AP</h3>
+                <ul class="product-specs">
+                  <li><i class="fas fa-check"></i> WiFi 6 Technology</li>
+                  <li><i class="fas fa-check"></i> MU-MIMO 8x8</li>
+                  <li><i class="fas fa-check"></i> Cloud Managed</li>
+                </ul>
+                <div class="product-price">
+                  <div>
+                    <span class="price">$199.99</span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn-add-cart">
+                    <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                  </button>
+                  <button class="btn-quick-view">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="col-lg-4 col-md-6 product-item firewall" data-aos="zoom-in" data-aos-delay="400">
+            <div class="product-card">
+              <div class="product-image">
+                <span class="product-badge">POPULAR</span>
+                <img src="images/security.png" alt="Firewall">
+              </div>
+              <div class="product-body">
+                <div class="product-category">Security Appliance</div>
+                <h3 class="product-title">UTM Firewall Pro</h3>
+                <ul class="product-specs">
+                  <li><i class="fas fa-check"></i> 10Gbps Throughput</li>
+                  <li><i class="fas fa-check"></i> IPS/IDS Protection</li>
+                  <li><i class="fas fa-check"></i> VPN Support</li>
+                </ul>
+                <div class="product-price">
+                  <div>
+                    <span class="price">$899.99</span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn-add-cart">
+                    <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                  </button>
+                  <button class="btn-quick-view">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="col-lg-4 col-md-6 product-item router" data-aos="zoom-in" data-aos-delay="500">
+            <div class="product-card">
+              <div class="product-image">
+                <span class="product-badge sale">-20%</span>
+                <img src="images/MESH.jfif" alt="Mesh Router">
+              </div>
+              <div class="product-body">
+                <div class="product-category">Mesh System</div>
+                <h3 class="product-title">Mesh WiFi 6 System</h3>
+                <ul class="product-specs">
+                  <li><i class="fas fa-check"></i> 3-Pack Coverage</li>
+                  <li><i class="fas fa-check"></i> 6000 sq ft Range</li>
+                  <li><i class="fas fa-check"></i> Seamless Roaming</li>
+                </ul>
+                <div class="product-price">
+                  <div>
+                    <span class="price">$399.99</span>
+                    <span class="original-price">$499.99</span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn-add-cart">
+                    <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                  </button>
+                  <button class="btn-quick-view">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="col-lg-4 col-md-6 product-item switch" data-aos="zoom-in" data-aos-delay="600">
+            <div class="product-card">
+              <div class="product-image">
+                <img src="images/ether.jpg" alt="PoE Switch">
+              </div>
+              <div class="product-body">
+                <div class="product-category">PoE Switch</div>
+                <h3 class="product-title">24-Port PoE+ Switch</h3>
+                <ul class="product-specs">
+                  <li><i class="fas fa-check"></i> 24 PoE+ Ports</li>
+                  <li><i class="fas fa-check"></i> 370W Power Budget</li>
+                  <li><i class="fas fa-check"></i> Smart Managed</li>
+                </ul>
+                <div class="product-price">
+                  <div>
+                    <span class="price">$349.99</span>
+                  </div>
+                </div>
+                <div class="product-actions">
+                  <button class="btn-add-cart">
+                    <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                  </button>
+                  <button class="btn-quick-view">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-section" data-aos="fade-up">
+          <nav>
+            <ul class="pagination justify-content-center">
+              <li class="page-item">
+                <a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a>
+              </li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">4</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+ <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <h4 class="mb-3">NetWave Pro</h4>
+          <p>Your trusted partner for enterprise networking solutions since 2010</p>
+          <div class="social-icons mt-3">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <h5 class="mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-decoration-none text">About Us</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text">Products</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text">Support Center</a></li>
+            <li class="mb-2"><a href="#" class="text-decoration-none text">Warranty</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <h5 class="mb-3">Contact Info</h5>
+          <p><i class="fas fa-map-marker-alt me-2"></i>123 Tech Street, Silicon Valley, CA</p>
+          <p><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</p>
+          <p><i class="fas fa-envelope me-2"></i>info@netwavepro.com</p>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: #333;">
+      <p class="text-center text">&copy; 2025 NetWave Pro. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+
+    // Filter Products
+    function filterProducts(category) {
+      const products = document.querySelectorAll('.product-item');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      // Update active button
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      // Filter products
+      products.forEach(product => {
+        if (category === 'all' || product.classList.contains(category)) {
+          product.style.display = 'block';
+          // Re-trigger animation
+          product.querySelector('.product-card').classList.add('aos-animate');
+        } else {
+          product.style.display = 'none';
+        }
+      });
+    }
+
+    // Add to Cart Animation
+    document.querySelectorAll('.btn-add-cart').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const originalText = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-check me-2"></i>Added!';
+        this.style.background = '#00ff88';
+        
+        setTimeout(() => {
+          this.innerHTML = originalText;
+          this.style.background = '#007bff';
+        }, 2000);
+      });
+    });
+
+    // Quick View Modal (placeholder)
+    document.querySelectorAll('.btn-quick-view').forEach(btn => {
+      btn.addEventListener('click', function() {
+        alert('Quick View feature coming soon!');
+      });
+    });
+  </script>
+</body>
+
+</html>
